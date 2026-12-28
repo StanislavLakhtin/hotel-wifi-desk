@@ -1,0 +1,20 @@
+{
+	auto_https disable_redirects
+	skip_install_trust
+	pki {
+		ca local {
+			root {
+				cert /run/secrets/root.crt
+				key /run/secrets/root.key
+			}
+		}
+	}
+}
+
+https://{$DESK_HOST} {
+	tls internal
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy desk:8080
+}

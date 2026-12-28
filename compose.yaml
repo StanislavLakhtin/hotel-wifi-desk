@@ -1,0 +1,42 @@
+services:
+  desk:
+    build: .
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 2
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: ["data:/data"]
+    secrets: [reader, writer, wifi]
+    environment:
+      DESK_PUBLIC_URL: https://${DESK_HOST:?}
+      DESK_ROUTER_URL: ${DESK_ROUTER_URL:?}
+      DESK_ROUTER_CERTIFICATE_SHA256: ${DESK_ROUTER_CERTIFICATE_SHA256:?}
+      DESK_ROUTER_READER: desk-reader
+      DESK_ROUTER_READER_PASSWORD_FILE: /run/secrets/reader
+      DESK_ROUTER_WRITER: desk-writer
+      DESK_ROUTER_WRITER_PASSWORD_FILE: /run/secrets/writer
+      DESK_WIFI_NAME: ${DESK_WIFI_NAME:?}
+      DESK_WIFI_PASSWORD_FILE: /run/secrets/wifi
+      DESK_WIFI_SIGN_IN_PAGE: ${DESK_WIFI_SIGN_IN_PAGE:?}
+
+  # The only door: the desk itself has no port outside.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["443:443"]
+    secrets: [root.crt, root.key]
+    environment:
+      DESK_HOST: ${DESK_HOST:?}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+
+volumes:
+  data:
+  certificates:
+
+secrets:
+  reader: { file: ./secrets/reader }
+  writer: { file: ./secrets/writer }
+  wifi: { file: ./secrets/wifi }
+  root.crt: { file: ./secrets/root.crt }
+  root.key: { file: ./secrets/root.key }

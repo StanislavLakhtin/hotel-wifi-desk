@@ -1,0 +1,10 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.db
+*.db-shm
+*.db-wal
+secrets/
+.env
+.DS_Store

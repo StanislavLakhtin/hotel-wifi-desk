@@ -1,0 +1,26 @@
+[versions]
+kotlin = "2.5.0"
+ktor = "3.6.3"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+sqlite = "3.55.0.0"
+logback = "1.6.10"
+
+[libraries]
+ktor-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
+ktor-html = { module = "io.ktor:ktor-server-html-builder", version.ref = "ktor" }
+ktor-auth = { module = "io.ktor:ktor-server-auth", version.ref = "ktor" }
+ktor-sessions = { module = "io.ktor:ktor-server-sessions", version.ref = "ktor" }
+ktor-csrf = { module = "io.ktor:ktor-server-csrf", version.ref = "ktor" }
+ktor-headers = { module = "io.ktor:ktor-server-default-headers", version.ref = "ktor" }
+ktor-forwarded = { module = "io.ktor:ktor-server-forwarded-header", version.ref = "ktor" }
+ktor-status = { module = "io.ktor:ktor-server-status-pages", version.ref = "ktor" }
+ktor-test = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
+coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
+logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+[plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
